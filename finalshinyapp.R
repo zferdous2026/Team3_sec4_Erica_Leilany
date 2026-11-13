@@ -19,7 +19,7 @@ library(scales)
 if (file.exists("screentimementalhealth.csv")) {
   data_file <- "screentimementalhealth.csv"
 } else if (file.exists("mentalhealth.csv")) {
-  data_file <- "mentalhealth.csv"
+  data_file <- "screentimementalhealth.csv"
 } else {
   stop("Please put your CSV file in the same folder as app.R.")
 }
