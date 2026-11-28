@@ -96,7 +96,7 @@ plot_theme <- theme_minimal(base_size = 13) +
 
 ui <- navbarPage(
   
-  title = "SCREEN TIME & MENTAL HEALTH",
+  title = "SCREEN TIME & CHILDREN'S MENTAL HEALTH",
   
   id = "navigation",
   
