@@ -520,8 +520,7 @@ ui <- navbarPage(
           tags$li("Council on Communications and Media (2016). Media and young minds. Pediatrics, 138(5), e20162591."),
           tags$li("Agresti, A. (2013). Categorical Data Analysis (3rd ed.). Wiley."),
           tags$li("Chang, W., et al. shiny: Web Application Framework for R. https://shiny.posit.co/")
-        ),
-        p(style = "font-size:12px;", "Team: please open each reference and confirm author lists, page numbers, and links before submitting.")
+        )
     )
   )
 )
