@@ -18,18 +18,16 @@ library(ggplot2)
 # ==========================================================
 
 DATASET_NAME   <- "Screentime v Mental Health Dataset"
-DATASET_SOURCE <- "Class-provided dataset (add original publisher / link here)"
+DATASET_SOURCE <- "Harvard dataset () publisher / link here)"
 
 # Team: put each photo file in the www/ folder and write its file name in `photo`.
 # If the photo is missing, the app shows the member's initials instead.
 team <- data.frame(
-  name   = c("Team Member 1", "Team Member 2", "Team Member 3", "Team Member 4"),
-  role   = c("Role / major", "Role / major", "Role / major", "Role / major"),
-  skills = c("R, ggplot2, data cleaning",
-             "Statistics, Shiny UI design",
-             "GitHub, Posit Workbench",
-             "Research, writing, presentation"),
-  photo  = c("member1.jpg", "member2.jpg", "member3.jpg", "member4.jpg"),
+  name   = c("Ericka Aliaga", "Leilany Calderon"),
+  role   = c("major", "major"),
+  skills = c("R basics, data cleaning, statistics, Shiny design, GitHub, Posit Workbench,Research, writing, presentation",
+             "R basics, data cleaning, statistics, Shiny design, GitHub, Posit Workbench,Research, writing, presentation"),
+  photo  = c("member1.jpg", "member2.jpg"),
   stringsAsFactors = FALSE
 )
 
