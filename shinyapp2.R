@@ -13,23 +13,18 @@ library(readr)
 library(dplyr)
 library(ggplot2)
 
-# ==========================================================
-# EDIT THESE BEFORE SUBMITTING
-# ==========================================================
 
 DATASET_NAME   <- "Screentime v Mental Health Dataset"
-DATASET_SOURCE <- "Class-provided dataset (add original publisher / link here)"
+DATASET_SOURCE <- "Harvard dataset () publisher / link here)"
 
 # Team: put each photo file in the www/ folder and write its file name in `photo`.
 # If the photo is missing, the app shows the member's initials instead.
 team <- data.frame(
-  name   = c("Team Member 1", "Team Member 2", "Team Member 3", "Team Member 4"),
-  role   = c("Role / major", "Role / major", "Role / major", "Role / major"),
-  skills = c("R, ggplot2, data cleaning",
-             "Statistics, Shiny UI design",
-             "GitHub, Posit Workbench",
-             "Research, writing, presentation"),
-  photo  = c("member1.jpg", "member2.jpg", "member3.jpg", "member4.jpg"),
+  name   = c("Ericka Aliaga", "Leilany Calderon"),
+  role   = c("major", "major"),
+  skills = c("R basics, data cleaning, statistics, Shiny design, GitHub, Posit Workbench,Research, writing, presentation",
+             "R basics, data cleaning, statistics, Shiny design, GitHub, Posit Workbench,Research, writing, presentation"),
+  photo  = c("member1.jpg", "member2.jpg"),
   stringsAsFactors = FALSE
 )
 
@@ -38,7 +33,7 @@ ACKNOWLEDGMENTS <- c(
   "The researchers and agency that collected and published the screen time and mental health data. (Add source.)",
   "Posit Workbench and GitHub, which hosted our code and teamwork.",
   "The R community: shiny, readr, dplyr, and ggplot2 package authors.",
-  "An AI assistant (Claude, by Anthropic) helped draft code and text; our team reviewed and edited it."
+  "An AI assistant (Claude, Chatgpt) helped us come up with a template code and text; our team wrote the text, reviewed and added to the template, and edited it."
 )
 
 # ==========================================================
@@ -85,7 +80,7 @@ data <- data %>%
   )
 
 # ==========================================================
-# STATISTICAL ANALYSIS (computed once at start-up)
+# STATISTICAL ANALYSIS
 # ==========================================================
 
 tab_scr <- table(data$Screentime, data$`Mental Health Treatment`)
@@ -358,7 +353,7 @@ ui <- navbarPage(
     h3("Age Distribution by Screen Time"),
     graph_description(
       "This boxplot shows the age spread (median, middle 50%, and range) of children in each screen time category.",
-      "Median age climbs from about 2 years for under 1 hour of screen time to about 13 years for 4 or more hours.",
+      "Median age climbs from about 2 years for under 1 hour of screen time to   13 years for 4 or more hours.",
       "Screen time and age are therefore tightly linked, so age must be taken into account before drawing conclusions about screen time itself."
     ),
     uiOutput("tiles4"),
