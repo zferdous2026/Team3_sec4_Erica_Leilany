@@ -12,7 +12,17 @@ library(ggplot2)
 library(DT)
 library(scales)
 
-data_file <- "screentimementalhealth.csv"
+# ============================================================
+# 1. LOAD DATA
+# ============================================================
+
+if (file.exists("screentimementalhealth.csv")) {
+  data_file <- "screentimementalhealth.csv"
+} else if (file.exists("mentalhealth.csv")) {
+  data_file <- "screentimementalhealth.csv"
+} else {
+  stop("Please put your CSV file in the same folder as app.R.")
+}
 
 screentimementalhealth <- read_csv(
   data_file,
@@ -86,7 +96,7 @@ plot_theme <- theme_minimal(base_size = 13) +
 
 ui <- navbarPage(
   
-  title = "SCREEN TIME & MENTAL HEALTH",
+  title = "SCREEN TIME & CHILDREN'S MENTAL HEALTH",
   
   id = "navigation",
   
