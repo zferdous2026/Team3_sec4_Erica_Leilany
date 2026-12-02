@@ -1138,7 +1138,7 @@ ui <- navbarPage(
           "Council on Communications and Media (2016). Media and young minds. Pediatrics, 138(5), e20162591."
         ),
         
-        tags$li(
+        tags$li(   
           "Agresti, A. (2013). Categorical Data Analysis (3rd ed.). Wiley."
         ),
         
