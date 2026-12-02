@@ -1146,7 +1146,7 @@ ui <- navbarPage(
           "Chang, W., et al. shiny: Web Application Framework for R. https://shiny.posit.co/"
         )
       )
-    )
+    )    
   )
 )
 
