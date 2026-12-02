@@ -288,7 +288,28 @@ ui <- navbarPage(
         h3("Meet the Team"),
         lapply(seq_len(nrow(team)), team_card)
     ),
-
+    
+    # RISK CALCULATOR (moved here, under Meet the Team)
+    div(
+      class = "panel-box",
+      h3("Screen Time Risk Calculator"),
+      p("Enter a child's screen time, age, and sex to see an estimate based on the logistic regression model in this dataset."),
+      fluidRow(
+        column(
+          5,
+          sliderInput("hours", "Hours per day in front of screens",
+                      min = 0, max = 12, value = 2, step = 0.5),
+          numericInput("hours_num", "Or type the hours here",
+                       value = 2, min = 0, max = 24, step = 0.5),
+          sliderInput("age", "Age (years)", min = 0, max = 17, value = 10, step = 1),
+          radioButtons("sex", "Sex", choices = c("Female", "Male"), inline = TRUE),
+          p(style = "font-size:12px;",
+            "Our data records screen time up to '4 or more hours', so any value above 4 hours is treated as the 4+ category.")
+        ),
+        column(7, uiOutput("risk_display"))
+      )
+    ),
+    
     div(class = "panel-box",
         h3("Project Question"),
         p("Is the amount of daily screen time related to whether a child needs mental health treatment?"),

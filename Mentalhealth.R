@@ -49,21 +49,68 @@ graph1 <- ggplot(
   theme_minimal() +
   theme(axis.text.x = element_text(angle = 25, hjust = 1))
 
-# GRAPH 2: Mental health treatment by screen time
+
+graph2_data <- screentimementalhealth %>%
+  filter(!is.na(Screentime), !is.na(`Mental Health Treatment`)) %>%
+  count(Screentime, `Mental Health Treatment`) %>%
+  group_by(Screentime) %>%
+  mutate(p = n / sum(n)) %>%
+  ungroup()
+
 graph2 <- ggplot(
-  screentimementalhealth,
-  aes(x = Screentime, fill = `Mental Health Treatment`)
+  graph2_data,
+  aes(x = p, y = Screentime, fill = `Mental Health Treatment`)
 ) +
-  geom_bar(position = "fill") +
-  scale_y_continuous(labels = scales::percent) +
+  geom_col(width = 0.7, show.legend = FALSE) +
+  geom_text(
+    aes(label = scales::percent(p, accuracy = 0.1)),
+    hjust = -0.15,
+    size = 4,
+    fontface = "bold",
+    color = "#403653"
+  ) +
+  facet_wrap(~ `Mental Health Treatment`, ncol = 2) +
+  scale_x_continuous(
+    labels = scales::percent,
+    expand = expansion(mult = c(0, 0.18))
+  ) +
+  scale_y_discrete(limits = rev) +
+  scale_fill_manual(
+    values = c(
+      "Does Not Need Treatment" = "#9BB7D4",
+      "Needs Treatment" = "#A995D0"
+    )
+  ) +
   labs(
     title = "Mental Health Treatment by Screen Time",
-    x = "Screen Time",
-    y = "Percentage of Children",
-    fill = "Treatment"
+    subtitle = "Percentage of children in each screen time group",
+    x = "Percentage of Children",
+    y = "Screen Time"
   ) +
-  theme_minimal() +
-  theme(axis.text.x = element_text(angle = 25, hjust = 1))
+  theme_minimal(base_size = 14) +
+  theme(
+    plot.title = element_text(
+      face = "bold", size = 17, color = "#403653"
+    ),
+    plot.subtitle = element_text(
+      color = "#77717F", size = 11
+    ),
+    axis.title = element_text(
+      face = "bold", color = "#514A5C"
+    ),
+    axis.text = element_text(color = "#514A5C"),
+    strip.text = element_text(
+      face = "bold", size = 13, color = "#514466"
+    ),
+    strip.background = element_rect(
+      fill = "#EAE4F2", color = NA
+    ),
+    panel.grid.minor = element_blank(),
+    panel.grid.major.y = element_blank(),
+    panel.spacing = unit(1.5, "lines")
+  )
+
+print(graph2)
 
 # GRAPH 3: Treatment not received by screen time
 graph3 <- ggplot(
