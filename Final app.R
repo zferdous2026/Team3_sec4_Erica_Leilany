@@ -15,7 +15,7 @@ library(dplyr)
 library(ggplot2)
 
 DATASET_NAME <- "Screentime v Mental Health Dataset"
-DATASET_SOURCE <- "Harvard dataset (add verified publisher and link here)"
+DATASET_SOURCE <- " Harvard Dataset (NSCH 2020 Survey) – https://dataverse.harvard.edu/file.xhtml?fileId=7226014&version=1.1"
 
 # ==========================================================
 # TEAM
@@ -73,9 +73,9 @@ hours_map <- c(
   "3 hours" = 3,
   "4 or more hours" = 4
 )
-
 age_group_of <- function(age) {
   case_when(
+    is.na(age) ~ NA_character_,
     age >= 0 & age <= 5 ~ "Preschool",
     age >= 6 & age <= 10 ~ "Young Children",
     age >= 11 & age <= 13 ~ "Older Children",
@@ -83,7 +83,6 @@ age_group_of <- function(age) {
     TRUE ~ NA_character_
   )
 }
-
 age_levels <- c(
   "Preschool",
   "Young Children",
@@ -885,22 +884,21 @@ ui <- navbarPage(
   tabPanel(
     "Age Distribution",
     
-    h3("Age and Screen Time by Age Group"),
+    h3("Children by Age Group"),
     
     graph_description(
-      "This graph shows the relationship between a child's age and their approximate daily screen time.",
-      "Each point represents a child. Colors identify the age group: Preschool, Young Children, Older Children, and Adolescents.",
-      "Screen time categories are converted to approximate numeric values: 0.5, 1, 2, 3, and 4 hours. The 4-hour value represents 4 or more hours."
+      "This bar graph shows the number of children in each age group.",
+      "Children are divided into four developmental stages: Preschool (ages 0-5), Young Children (ages 6-10), Older Children (ages 11-13), and Adolescents (ages 14-17).",
+      "The different colors make it easier to compare the number of children in each age category."
     ),
     
     uiOutput("tiles4"),
     
     div(
       class = "panel-box",
-      plotOutput("graph4")
+      plotOutput("graph4", height = "450px")
     )
   ),
-  
   # ========================================================
   # SCREEN TIME BY SEX
   # ========================================================
@@ -1220,255 +1218,7 @@ server <- function(input, output, session) {
     )
   })
   
-  # --------------------------------------------------------
-  # GRAPH TILES
-  # --------------------------------------------------------
-  
-  output$tiles1 <- renderUI({
-    
-    cnt <- data %>%
-      filter(!is.na(Screentime)) %>%
-      count(Screentime)
-    
-    top <- cnt[which.max(cnt$n), ]
-    
-    tile_row(
-      
-      tile(
-        "Children counted",
-        format(sum(cnt$n), big.mark = ",")
-      ),
-      
-      tile(
-        "Most common category",
-        as.character(top$Screentime),
-        paste(format(top$n, big.mark = ","), "children")
-      ),
-      
-      tile(
-        "3+ hours per day",
-        pct(mean(
-          data$Hours_Num[!is.na(data$Hours_Num)] >= 3
-        )),
-        "Share of children with recorded screen time"
-      )
-    )
-  })
-  
-  output$tiles2 <- renderUI({
-    
-    r <- rate_by(data, "Screentime")
-    
-    lo <- r[which.min(r$rate), ]
-    hi <- r[which.max(r$rate), ]
-    
-    tile_row(
-      
-      tile(
-        "Lowest treatment rate",
-        pct(lo$rate),
-        as.character(lo$group)
-      ),
-      
-      tile(
-        "Highest treatment rate",
-        pct(hi$rate),
-        as.character(hi$group)
-      ),
-      
-      tile(
-        "Ratio highest / lowest",
-        if (lo$rate > 0) paste0(round(hi$rate / lo$rate, 1), "x") else "N/A",
-        "Unadjusted for age"
-      )
-    )
-  })
-  
-  output$tiles3 <- renderUI({
-    
-    d <- data %>%
-      filter(!is.na(`Treatment Not Received`))
-    
-    d$flag <- as.integer(
-      d$`Treatment Not Received` == "Needs Treatment"
-    )
-    
-    r <- d %>%
-      filter(!is.na(Screentime)) %>%
-      group_by(Screentime) %>%
-      summarise(
-        rate = mean(flag, na.rm = TRUE),
-        .groups = "drop"
-      )
-    
-    hi <- if (nrow(r) > 0) r[which.max(r$rate), ] else NULL
-    
-    tile_row(
-      
-      tile(
-        "Records with an answer",
-        format(nrow(d), big.mark = ","),
-        paste0(pct(nrow(d) / nrow(data)), " of all rows")
-      ),
-      
-      tile(
-        "Labeled 'Needs Treatment'",
-        pct(mean(d$flag, na.rm = TRUE)),
-        "Among these records"
-      ),
-      
-      tile(
-        "Highest share",
-        if (!is.null(hi)) pct(hi$rate) else "N/A",
-        if (!is.null(hi)) as.character(hi$Screentime) else "No data"
-      )
-    )
-  })
-  
-  output$tiles4 <- renderUI({
-    
-    med <- data %>%
-      filter(!is.na(Screentime)) %>%
-      group_by(Screentime) %>%
-      summarise(
-        m = median(`Age (Years)`, na.rm = TRUE),
-        .groups = "drop"
-      )
-    
-    get_median <- function(category) {
-      value <- med$m[med$Screentime == category]
-      if (length(value) == 0 || is.na(value)) "N/A" else paste(value, "years")
-    }
-    
-    tile_row(
-      
-      tile(
-        "Median age, under 1 hour",
-        get_median("Less than 1 hour")
-      ),
-      
-      tile(
-        "Median age, 4+ hours",
-        get_median("4 or more hours")
-      ),
-      
-      tile(
-        "Average age overall",
-        paste(
-          round(mean(data$`Age (Years)`, na.rm = TRUE), 1),
-          "years"
-        )
-      )
-    )
-  })
-  
-  output$tiles5 <- renderUI({
-    
-    sx <- data %>%
-      filter(!is.na(Sex)) %>%
-      count(Sex) %>%
-      mutate(p = n / sum(n))
-    
-    gap <- data %>%
-      filter(!is.na(Screentime), !is.na(Sex)) %>%
-      group_by(Screentime) %>%
-      summarise(
-        f = mean(Sex == "Female"),
-        .groups = "drop"
-      ) %>%
-      mutate(gap = abs(f - 0.5))
-    
-    g <- if (nrow(gap) > 0) gap[which.max(gap$gap), ] else NULL
-    
-    female_pct <- sx$p[sx$Sex == "Female"]
-    male_pct <- sx$p[sx$Sex == "Male"]
-    
-    tile_row(
-      
-      tile(
-        "Female",
-        if (length(female_pct)) pct(female_pct) else "N/A",
-        "Share of dataset"
-      ),
-      
-      tile(
-        "Male",
-        if (length(male_pct)) pct(male_pct) else "N/A",
-        "Share of dataset"
-      ),
-      
-      tile(
-        "Largest imbalance",
-        if (!is.null(g)) as.character(g$Screentime) else "N/A",
-        if (!is.null(g)) paste0(pct(g$f), " female") else "No data"
-      )
-    )
-  })
-  
-  output$tiles6 <- renderUI({
-    
-    r <- rate_by(data, "Age_Group")
-    
-    lo <- if (nrow(r)) r[which.min(r$rate), ] else NULL
-    hi <- if (nrow(r)) r[which.max(r$rate), ] else NULL
-    
-    tile_row(
-      
-      tile(
-        "Lowest rate",
-        if (!is.null(lo)) pct(lo$rate) else "N/A",
-        if (!is.null(lo)) as.character(lo$group) else "No data"
-      ),
-      
-      tile(
-        "Highest rate",
-        if (!is.null(hi)) pct(hi$rate) else "N/A",
-        if (!is.null(hi)) as.character(hi$group) else "No data"
-      ),
-      
-      tile(
-        "Ratio highest / lowest",
-        if (!is.null(lo) && lo$rate > 0) {
-          paste0(round(hi$rate / lo$rate, 1), "x")
-        } else {
-          "N/A"
-        }
-      )
-    )
-  })
-  
-  output$tiles7 <- renderUI({
-    
-    r <- rate_by(data, "Over_2_Hours")
-    
-    a <- r$rate[r$group == "2 hours or less"]
-    b <- r$rate[r$group == "More than 2 hours"]
-    
-    tile_row(
-      
-      tile(
-        "2 hours or less",
-        if (length(a)) pct(a) else "N/A",
-        "Needs treatment"
-      ),
-      
-      tile(
-        "More than 2 hours",
-        if (length(b)) pct(b) else "N/A",
-        "Needs treatment"
-      ),
-      
-      tile(
-        "Relative rate",
-        if (length(a) && length(b) && a > 0) {
-          paste0(round(b / a, 1), "x")
-        } else {
-          "N/A"
-        },
-        "Unadjusted for age"
-      )
-    )
-  })
+
   
   # --------------------------------------------------------
   # GRAPH 1: SCREEN TIME COUNTS
@@ -1535,53 +1285,61 @@ server <- function(input, output, session) {
   })
   
   # --------------------------------------------------------
-  # GRAPH 4: AGE DISTRIBUTION
-  # X = AGE, Y = HOURS, COLOR = AGE GROUP, SET2
+  # GRAPH 4: AGE DISTRIBUTION BAR GRAPH
   # --------------------------------------------------------
   
   output$graph4 <- renderPlot({
     
-    data %>%
-      filter(
-        !is.na(`Age (Years)`),
-        !is.na(Hours_Num),
-        !is.na(Age_Group)
-      ) %>%
-      ggplot(
-        aes(
-          x = `Age (Years)`,
-          y = Hours_Num,
-          color = Age_Group
-        )
+    age_counts <- data %>%
+      filter(!is.na(Age_Group)) %>%
+      count(Age_Group, .drop = FALSE)
+    
+    ggplot(
+      age_counts,
+      aes(
+        x = Age_Group,
+        y = n,
+        fill = Age_Group
+      )
+    ) +
+      
+      geom_col(
+        width = 0.65,
+        show.legend = FALSE
       ) +
-      geom_jitter(
-        width = 0.15,
-        height = 0.08,
-        alpha = 0.35,
-        size = 1.8
+      
+      geom_text(
+        aes(label = format(n, big.mark = ",")),
+        vjust = -0.5,
+        size = 5,
+        color = "#514A5C",
+        fontface = "bold"
       ) +
-      scale_color_brewer(
+      
+      scale_fill_brewer(
         palette = "Set2"
       ) +
-      scale_x_continuous(
-        breaks = seq(0, 17, by = 1)
-      ) +
-      scale_y_continuous(
-        breaks = c(0.5, 1, 2, 3, 4),
+      
+      scale_x_discrete(
         labels = c(
-          "Less than 1",
-          "1",
-          "2",
-          "3",
-          "4 or more"
+          "Preschool\n(0-5)",
+          "Young Children\n(6-10)",
+          "Older Children\n(11-13)",
+          "Adolescents\n(14-17)"
         )
       ) +
-      labs(
-        title = "Age and Daily Screen Time by Age Group",
-        x = "Age (Years)",
-        y = "Daily Screen Time (Hours)",
-        color = "Age Group"
+      
+      scale_y_continuous(
+        expand = expansion(mult = c(0, 0.15))
       ) +
+      
+      labs(
+        title = "Number of Children in Each Age Group",
+        subtitle = "Participants grouped by developmental stage",
+        x = "Age Group",
+        y = "Number of Children"
+      ) +
+      
       app_theme()
   })
   
