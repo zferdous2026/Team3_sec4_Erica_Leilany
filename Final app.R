@@ -1074,54 +1074,6 @@ ui <- navbarPage(
   ),
   
   # ========================================================
-  # MAP POTENTIAL
-  # ========================================================
-  
-  tabPanel(
-    "Map Potential",
-    
-    h3("Map Potential"),
-    
-    div(
-      class = "panel-box",
-      
-      h4("Geographic data limitation"),
-      
-      p(
-        strong("Our dataset does not contain verified geographic information. ")
-      ),
-      
-      p(
-        "There is no verified state, county, ZIP code, city, or other location field available in the dataset. We therefore cannot identify where the children in the dataset live or create a reliable geographic map of the results."
-      ),
-      
-      p(
-        "We have not inferred or assigned locations to the records. Doing so would create geographic information that is not supported by the data."
-      ),
-      
-      h4("What a future map could show"),
-      
-      tags$ul(
-        tags$li("Share of children needing treatment by state or county, if verified location data becomes available."),
-        tags$li("Average daily screen time by region."),
-        tags$li("Gaps between where treatment is needed and where it is received.")
-      ),
-      
-      h4("What we would need"),
-      
-      tags$ul(
-        tags$li("A reliable version of the dataset containing verified state, county, or ZIP code information."),
-        tags$li("The 'leaflet' or 'maps' R package and an appropriate geographic boundary file."),
-        tags$li("Enough children per location to calculate stable percentages.")
-      ),
-      
-      p(
-        "This is a possible future step for the project. No geographic conclusions can be made from the current dataset."
-      )
-    )
-  ),
-  
-  # ========================================================
   # DATA
   # ========================================================
   
