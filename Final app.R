@@ -24,14 +24,14 @@ DATASET_SOURCE <- " Harvard Dataset (NSCH 2020 Survey) – https://dataverse.har
 
 team <- data.frame(
   name = c("Leilany Calderon", "Ericka Aliaga"),
-  role = c("Neuroscience Major", "Neuroscience Major"),
+  role = c("Junior Neuroscience Major at Washington and Lee University ", "Junior Neuroscience Major at Washington and Lee University"),
   skills = c(
     "R basics, data cleaning, statistics, Shiny design, GitHub, Posit Workbench, Research, writing, presentation",
     "R basics, data cleaning, statistics, Shiny design, GitHub, Posit Workbench, Research, writing, presentation"
   ),
   photo = c("member1.jpg", "member2.jpg"),
   stringsAsFactors = FALSE
-)
+) 
 
 
 
