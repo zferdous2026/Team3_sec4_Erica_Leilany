@@ -36,11 +36,11 @@ team <- data.frame(
 
 
 ACKNOWLEDGMENTS <- c(
-  "Our instructor and teaching assistants, for the Shiny App Project Toolkit and feedback. (Add names.)",
-  "The researchers and agency that collected and published the screen time and mental health data. (Add source.)",
+  "Our instructor Dr.Ferdous, for the Shiny App Project Toolkit and feedback.",
+  "The researchers and agency that collected and published the screen time and mental health data. (Harvard Dataverse)",
   "Posit Workbench and GitHub, which hosted our code and teamwork.",
   "The R community: shiny, readr, dplyr, and ggplot2 package authors.",
-  "An AI assistant (Claude, ChatGPT) helped us come up with a template code and text; our team wrote the text, reviewed and added to the template, and edited it."
+  "An AI assistant (Claude Free(Anthropics Sonnet model- Sonnet 5.5), ChatGPT Free(GPT-5.6 Luna)) helped us come up with a template code and text; our team wrote the text, reviewed and added to the template, and edited it."
 )
 
 # ==========================================================
@@ -661,6 +661,7 @@ ui <- navbarPage(
     div(class = "keystats", keystats_text)
   ),
   
+  
   # ========================================================
   # HOME PAGE
   # ========================================================
@@ -836,44 +837,35 @@ ui <- navbarPage(
   # ========================================================
   # TREATMENT BY SCREEN TIME
   # ========================================================
-  
   tabPanel(
     "Treatment by Screen Time",
-    
     h3("Mental Health Treatment by Screen Time"),
-    
     graph_description(
-      "This stacked bar chart shows, within each screen time category, the share of children who need mental health treatment compared with those who do not.",
-      "Each bar is scaled to 100%, so the chart compares rates rather than group sizes."
+      "This graph compares the percentage of children in each screen time category.",
+      "Children are separated into two groups: those who need mental health treatment and those who do not need treatment.",
+      "The percentages allow us to compare screen time patterns between the two groups."
     ),
-    
     uiOutput("tiles2"),
-    
     div(
       class = "panel-box",
-      plotOutput("graph2")
+      plotOutput("graph2", height = "500px")
     )
   ),
-  
   # ========================================================
   # TREATMENT NOT RECEIVED
   # ========================================================
-  
   tabPanel(
     "Treatment Not Received",
-    
-    h3("Treatment Not Received by Screen Time"),
-    
+    h3("Treatment Received vs. Not Received by Screen Time"),
     graph_description(
-      "This chart uses only children who have a recorded answer for 'Treatment Not Received'.",
-      "Because this is a subset of the full data, the pattern should be interpreted carefully."
+      "This graph compares screen time among children who received mental health treatment and those who did not receive treatment.",
+      "The percentages are calculated separately within each treatment-receipt group.",
+      "This allows us to compare screen time patterns between the two groups."
     ),
-    
     uiOutput("tiles3"),
-    
     div(
       class = "panel-box",
-      plotOutput("graph3")
+      plotOutput("graph3", height = "500px")
     )
   ),
   
@@ -902,7 +894,6 @@ ui <- navbarPage(
   # ========================================================
   # SCREEN TIME BY SEX
   # ========================================================
-  
   tabPanel(
     "Screen Time by Sex",
     
@@ -1159,6 +1150,150 @@ ui <- navbarPage(
   )
 )
 
+
+tabPanel(
+  "Contact Us",
+  
+  fluidPage(
+    br(),
+    
+    h2(
+      "Contact Us",
+      align = "center",
+      style = "color: #81739B; font-weight: bold;"
+    ),
+    
+    p(
+      "We would love to hear from you!",
+      align = "center",
+      style = "font-size: 18px;"
+    ),
+    
+    p(
+      "If you have questions about our Screen Time and Mental Health project, please feel free to contact us using the emails below.",
+      align = "center"
+    ),
+    
+    br(),
+    
+    fluidRow(
+      column(
+        width = 6,
+        wellPanel(
+          h3("Leilany Calderon", align = "center"),
+          p("Neuroscience Major", align = "center"),
+          p(
+            tags$a(
+              href = "mailto:lcalderon@mail.wlu.edu",
+              "lcalderon@mail.wlu.edu"
+            ),
+            align = "center"
+          )
+        )
+      ),
+      
+      column(
+        width = 6,
+        wellPanel(
+          h3("Ericka Aliaga", align = "center"),
+          p("Neuroscience Major", align = "center"),
+          p(
+            tags$a(
+              href = "mailto:ealiaga@mail.wlu.edu",
+              "ealiaga@mail.wlu.edu"
+            ),
+            align = "center"
+          )
+        )
+      )
+    ),
+    
+    br(),
+    
+    p(
+      "Thank you for visiting our project!",
+      align = "center",
+      style = "color: #81739B; font-style: italic; font-size: 16px;"
+      
+    )
+  )
+)
+
+# ========================================================
+# CONTACT US
+# ========================================================
+
+tabPanel(
+  "Contact Us",
+  
+  fluidPage(
+    br(),
+    
+    h2(
+      "Contact Us",
+      align = "center",
+      style = "color: #81739B; font-weight: bold;"
+    ),
+    
+    p(
+      "We would love to hear from you!",
+      align = "center"
+    ),
+    
+    p(
+      "Have questions about our Screen Time and Mental Health project? Contact our team!",
+      align = "center"
+    ),
+    
+    br(),
+    
+    fluidRow(
+      column(
+        width = 6,
+        wellPanel(
+          h3("Leilany Calderon", align = "center"),
+          p("Neuroscience Major", align = "center"),
+          p(
+            tags$a(
+              href = "mailto:lcalderon@mail.wlu.edu",
+              "lcalderon@mail.wlu.edu"
+            ),
+            align = "center"
+          )
+        )
+      ),
+      
+      column(
+        width = 6,
+        wellPanel(
+          h3("Ericka Aliaga", align = "center"),
+          p("Neuroscience Major", align = "center"),
+          p(
+            tags$a(
+              href = "mailto:ealiaga@mail.wlu.edu",
+              "ealiaga@mail.wlu.edu"
+            ),
+            align = "center"
+          )
+        )
+      )
+    ),
+    
+    br(),
+    
+    p(
+      "Thank you for visiting our project!",
+      align = "center",
+      style = "color: #81739B; font-style: italic;"
+    )
+  )
+)
+
+
+# ==========================================================
+# SERVER
+
+
 # ==========================================================
 # SERVER
 # ==========================================================
@@ -1258,30 +1393,132 @@ server <- function(input, output, session) {
   
   output$graph2 <- renderPlot({
     
-    stacked_plot(
-      data,
-      "Screentime",
-      "Mental Health Treatment",
-      "Mental Health Treatment by Screen Time",
-      "Daily Screen Time",
-      "Mental Health Treatment"
-    )
+    screen_time_data <- data %>%
+      filter(
+        !is.na(Screentime),
+        !is.na(`Mental Health Treatment`)
+      ) %>%
+      count(
+        `Mental Health Treatment`,
+        Screentime
+      ) %>%
+      group_by(`Mental Health Treatment`) %>%
+      mutate(
+        Percentage = n / sum(n) * 100
+      ) %>%
+      ungroup()
+    
+    ggplot(
+      screen_time_data,
+      aes(
+        x = Percentage,
+        y = Screentime,
+        fill = `Mental Health Treatment`
+      )
+    ) +
+      geom_col(
+        position = "dodge",
+        width = 0.7
+      ) +
+      geom_text(
+        aes(label = paste0(round(Percentage, 1), "%")),
+        position = position_dodge(width = 0.7),
+        hjust = -0.15,
+        size = 3.5,
+        color = "#514A5C"
+      ) +
+      scale_fill_manual(
+        values = c(
+          "Does Not Need Treatment" = "#B8C9B0",
+          "Needs Treatment" = "#B9A7D0"
+        )
+      ) +
+      scale_x_continuous(
+        labels = function(x) paste0(x, "%"),
+        expand = expansion(mult = c(0, 0.2))
+      ) +
+      labs(
+        title = "Screen Time Distribution by Treatment Need",
+        subtitle = "Percentage of children within each treatment group",
+        x = "Percentage of Children (%)",
+        y = "Daily Screen Time",
+        fill = "Mental Health Treatment"
+      ) +
+      app_theme()
+    
   })
   
   # --------------------------------------------------------
   # GRAPH 3: TREATMENT NOT RECEIVED
   # --------------------------------------------------------
-  
   output$graph3 <- renderPlot({
     
-    stacked_plot(
-      data,
-      "Screentime",
-      "Treatment Not Received",
-      "Treatment Not Received by Screen Time",
-      "Daily Screen Time",
-      "Treatment Not Received"
-    )
+    treatment_data <- data %>%
+      filter(
+        !is.na(Screentime),
+        !is.na(`Treatment Not Received`),
+        `Treatment Not Received` != ""
+      ) %>%
+      mutate(
+        Treatment_Status = case_when(
+          `Treatment Not Received` == "Needs Treatment" ~
+            "Did Not Receive Treatment",
+          
+          `Treatment Not Received` == "Does Not Need Treatment" ~
+            "Received Treatment",
+          
+          TRUE ~ NA_character_
+        )
+      ) %>%
+      filter(!is.na(Treatment_Status)) %>%
+      count(
+        Treatment_Status,
+        Screentime
+      ) %>%
+      group_by(Treatment_Status) %>%
+      mutate(
+        Percentage = n / sum(n) * 100
+      ) %>%
+      ungroup()
+    
+    ggplot(
+      treatment_data,
+      aes(
+        x = Percentage,
+        y = Screentime,
+        fill = Treatment_Status
+      )
+    ) +
+      geom_col(
+        position = "dodge",
+        width = 0.7
+      ) +
+      geom_text(
+        aes(label = paste0(round(Percentage, 1), "%")),
+        position = position_dodge(width = 0.7),
+        hjust = -0.15,
+        size = 3.5,
+        color = "#514A5C"
+      ) +
+      scale_fill_manual(
+        values = c(
+          "Received Treatment" = "#F2B6A0", 
+          "Did Not Receive Treatment" = "#A9C7E8"
+        )
+      ) +
+      scale_x_continuous(
+        labels = function(x) paste0(x, "%"),
+        expand = expansion(mult = c(0, 0.2))
+      ) +
+      labs(
+        title = "Screen Time by Treatment Status",
+        subtitle = "Percentage of children within each group",
+        x = "Percentage of Children (%)",
+        y = "Daily Screen Time",
+        fill = "Treatment Status"
+      ) +
+      app_theme()
+    
   })
   
   # --------------------------------------------------------
@@ -1349,14 +1586,57 @@ server <- function(input, output, session) {
   
   output$graph5 <- renderPlot({
     
-    stacked_plot(
-      data,
-      "Screentime",
-      "Sex",
-      "Screen Time Patterns by Sex",
-      "Daily Screen Time",
-      "Sex"
-    )
+    sex_data <- data %>%
+      filter(
+        !is.na(Screentime),
+        !is.na(Sex),
+        Sex != ""
+      ) %>%
+      count(Sex, Screentime) %>%
+      group_by(Sex) %>%
+      mutate(
+        Percentage = n / sum(n) * 100
+      ) %>%
+      ungroup()
+    
+    ggplot(
+      sex_data,
+      aes(
+        x = Percentage,
+        y = Screentime,
+        fill = Sex
+      )
+    ) +
+      geom_col(
+        position = position_dodge(width = 0.8),
+        width = 0.7
+      ) +
+      geom_text(
+        aes(label = paste0(round(Percentage, 1), "%")),
+        position = position_dodge(width = 0.8),
+        hjust = -0.15,
+        size = 3.5,
+        color = "#514A5C"
+      ) +
+      scale_fill_manual(
+        values = c(
+          "Female" = "#A9C7E8",
+          "Male" = "#B9A7D0"
+        )
+      ) +
+      scale_x_continuous(
+        labels = function(x) paste0(x, "%"),
+        expand = expansion(mult = c(0, 0.2))
+      ) +
+      labs(
+        title = "Screen Time Patterns by Sex",
+        subtitle = "Percentage of children within each sex group",
+        x = "Percentage of Children (%)",
+        y = "Daily Screen Time",
+        fill = "Sex"
+      ) +
+      app_theme()
+    
   })
   
   # --------------------------------------------------------
@@ -1365,16 +1645,67 @@ server <- function(input, output, session) {
   
   output$graph6 <- renderPlot({
     
-    stacked_plot(
-      data,
-      "Age_Group",
-      "Mental Health Treatment",
-      "Mental Health Treatment Across Age Groups",
-      "Age Group",
-      "Mental Health Treatment"
-    )
+    age_treatment <- data %>%
+      filter(
+        !is.na(Age_Group),
+        !is.na(`Mental Health Treatment`),
+        `Mental Health Treatment` != ""
+      ) %>%
+      count(
+        Age_Group,
+        `Mental Health Treatment`
+      ) %>%
+      group_by(Age_Group) %>%
+      mutate(
+        Percentage = n / sum(n) * 100
+      ) %>%
+      ungroup()
+    
+    ggplot(
+      age_treatment,
+      aes(
+        x = Percentage,
+        y = Age_Group,
+        fill = `Mental Health Treatment`
+      )
+    ) +
+      
+      geom_col(
+        position = position_dodge(width = 0.8),
+        width = 0.7
+      ) +
+      
+      geom_text(
+        aes(label = paste0(round(Percentage, 1), "%")),
+        position = position_dodge(width = 0.8),
+        hjust = -0.15,
+        size = 3.5,
+        color = "#514A5C"
+      ) +
+      
+      scale_fill_manual(
+        values = c(
+          "Does Not Need Treatment" = "#A9C7E8",
+          "Needs Treatment" = "#F2B6A0"
+        )
+      ) +
+      
+      scale_x_continuous(
+        labels = function(x) paste0(x, "%"),
+        expand = expansion(mult = c(0, 0.2))
+      ) +
+      
+      labs(
+        title = "Mental Health Treatment Across Age Groups",
+        subtitle = "Percentage of children within each age group",
+        x = "Percentage of Children (%)",
+        y = "Age Group",
+        fill = "Mental Health Treatment"
+      ) +
+      
+      app_theme()
+    
   })
-  
   # --------------------------------------------------------
   # GRAPH 7: OVER 2 HOURS
   # --------------------------------------------------------

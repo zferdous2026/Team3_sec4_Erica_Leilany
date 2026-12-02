@@ -353,7 +353,7 @@ ui <- navbarPage(
     h3("Age Distribution by Screen Time"),
     graph_description(
       "This boxplot shows the age spread (median, middle 50%, and range) of children in each screen time category.",
-      "Median age climbs from about 2 years for under 1 hour of screen time to   13 years for 4 or more hours.",
+      "Median age climbs from about 2 years for under 1 hour of screen time to    13 years for 4 or more hours.",
       "Screen time and age are therefore tightly linked, so age must be taken into account before drawing conclusions about screen time itself."
     ),
     uiOutput("tiles4"),
