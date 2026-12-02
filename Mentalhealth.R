@@ -52,18 +52,18 @@ graph1 <- ggplot(
 # GRAPH 2: Mental health treatment by screen time
 graph2 <- ggplot(
   screentimementalhealth,
-  aes(x = Screentime, fill = `Mental Health Treatment`)
+  aes(y = Screentime, fill = `Mental Health Treatment`)
 ) +
   geom_bar(position = "fill") +
   scale_y_continuous(labels = scales::percent) +
   labs(
     title = "Mental Health Treatment by Screen Time",
-    x = "Screen Time",
-    y = "Percentage of Children",
+    x = "Percentage of Children",
+    y = "Screen Time",
     fill = "Treatment"
   ) +
   theme_minimal() +
-  theme(axis.text.x = element_text(angle = 25, hjust = 1))
+  theme(axis.text.y = element_text(angle = 25, hjust = 1))
 
 # GRAPH 3: Treatment not received by screen time
 graph3 <- ggplot(
